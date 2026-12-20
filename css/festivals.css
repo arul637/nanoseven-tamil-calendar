@@ -1,0 +1,351 @@
+.results-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 12px 2px 2px;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 12px;
+}
+
+.festival-card {
+  border-radius: var(--radius);
+  padding: 17px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.festival-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 160, 4, 0.45);
+}
+
+.festival-card.tone-border-red { border-top: 2px solid rgba(220, 38, 37, 0.65); }
+.festival-card.tone-border-orange { border-top: 2px solid rgba(237, 96, 10, 0.65); }
+.festival-card.tone-border-gold { border-top: 2px solid rgba(234, 160, 4, 0.65); }
+.festival-card.tone-border-magenta { border-top: 2px solid rgba(183, 38, 205, 0.65); }
+.festival-card.tone-border-indigo { border-top: 2px solid rgba(106, 43, 216, 0.65); }
+.festival-card.tone-border-blue { border-top: 2px solid rgba(39, 100, 244, 0.65); }
+
+.festival-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.festival-symbol {
+  font-size: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-soft);
+  box-shadow: var(--neu-raise);
+  border: 1px solid var(--line);
+}
+
+.festival-card h3 {
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.festival-card .tamil {
+  font-family: var(--tamil);
+  color: var(--gold);
+  font-size: 11.5px;
+  margin-top: 3px;
+}
+
+.festival-card p {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 9px 0 12px;
+  flex: 1;
+}
+
+.festival-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.festival-meta b {
+  color: var(--ink);
+}
+
+/* Yearly Calendar */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.year-card {
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.year-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(234, 160, 4, 0.48);
+}
+
+.year-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.year-card h3 {
+  font-size: 15.5px;
+  margin: 0;
+}
+
+.year-tamil-span {
+  font-family: var(--tamil);
+  color: var(--gold);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.year-mini-row {
+  display: flex;
+  gap: 10px;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.year-events {
+  list-style: none;
+  padding: 8px 0 0;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  display: grid;
+  gap: 4px;
+}
+
+.year-events li b {
+  color: var(--orange);
+  margin-right: 4px;
+}
+
+.year-events .muted-li {
+  color: var(--muted);
+}
+
+.year-events .more-li {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+/* Chip Bar (Important Days) */
+.chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: rgba(234, 160, 4, 0.45);
+}
+
+.chip.active {
+  background: linear-gradient(135deg, rgba(106, 43, 216, 0.8), rgba(106, 43, 216, 0.5));
+  border-color: rgba(106, 43, 216, 0.85);
+  color: #fff;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.data-table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.clickable-row:hover {
+  background: var(--surface-soft);
+}
+
+/* Daily Panchangam Page */
+.daily-hero {
+  margin-top: 16px;
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.daily-hero h2 {
+  font-size: 26px;
+  margin: 4px 0;
+}
+
+.daily-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--tamil);
+  font-size: 13px;
+}
+
+.tamil-accent {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.daily-hero-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.daily-card {
+  border-radius: var(--radius);
+  padding: 19px;
+}
+
+.daily-card h3 {
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.daily-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 12px;
+}
+
+.daily-row span {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.daily-row div {
+  text-align: right;
+}
+
+.daily-row small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+body.light .daily-row small {
+  color: #1648b8;
+}
+
+.event-card-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.event-detail-box {
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.event-detail-box.tone-red { border-left: 3px solid var(--red); }
+.event-detail-box.tone-orange { border-left: 3px solid var(--orange); }
+.event-detail-box.tone-gold { border-left: 3px solid var(--gold); }
+
+.event-detail-head {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.event-detail-head small {
+  display: block;
+  font-family: var(--tamil);
+  color: var(--muted);
+}
+
+.event-detail-box p {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.event-meta-line {
+  font-size: 11px;
+  color: var(--muted);
+}

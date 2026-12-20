@@ -1,0 +1,151 @@
+.topbar {
+  position: fixed;
+  z-index: 20;
+  inset: 12px 18px auto 18px;
+  height: 66px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand h1 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.brand p span {
+  color: var(--gold);
+}
+
+.logo-placeholder {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(234, 160, 4, 0.35);
+  box-shadow: var(--neu-raise);
+}
+
+.logo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.icon-button,
+.tool-button {
+  height: 36px;
+  min-width: 36px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+  box-shadow: var(--neu-raise);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.icon-button:hover,
+.tool-button:hover {
+  background: var(--surface-hover);
+  border-color: rgba(234, 160, 4, 0.42);
+  transform: translateY(-1px);
+}
+
+.icon-button:active,
+.tool-button:active {
+  box-shadow: var(--neu-inset);
+  transform: translateY(0);
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 12px;
+  font-family: var(--tamil);
+}
+
+.location-control {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  background: var(--surface-soft);
+  box-shadow: var(--neu-inset);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--gold);
+}
+
+select {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+option {
+  background: #1b1736;
+  color: #f6f4fc;
+}
+
+body.light option {
+  background: #fff;
+  color: #221d36;
+}
+
+.location-control select {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 96px;
+}
+
+.menu-toggle {
+  display: none;
+}

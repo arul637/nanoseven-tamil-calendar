@@ -1,0 +1,331 @@
+/* Tablet: 768px – 1199px */
+@media (max-width: 1199px) {
+  .workspace {
+    margin-left: 222px;
+    padding: 92px 22px 24px;
+  }
+
+  .sidebar {
+    width: 192px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .upcoming-panel {
+    min-height: 0;
+  }
+
+  .upcoming-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .festival-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile & Small Tablet: <= 767px */
+@media (max-width: 767px) {
+  .topbar {
+    inset: 8px 8px auto;
+    height: 58px;
+    padding: 0 11px;
+    gap: 8px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    order: -1;
+  }
+
+  .brand {
+    margin-right: auto;
+    gap: 8px;
+  }
+
+  .brand h1 {
+    font-size: 14.5px;
+  }
+
+  .brand p {
+    font-size: 9px;
+  }
+
+  .logo-placeholder {
+    width: 34px;
+    height: 34px;
+  }
+
+  .city-badge {
+    display: none;
+  }
+
+  .header-tools {
+    gap: 6px;
+  }
+
+  .location-control {
+    padding: 0 7px;
+    height: 34px;
+  }
+
+  .location-control select {
+    min-width: 68px;
+    font-size: 11px;
+  }
+
+  .tool-button {
+    height: 34px;
+    min-width: 42px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .header-tools > .icon-button {
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .workspace {
+    margin: 0;
+    padding: 78px 11px 20px;
+  }
+
+  /* Slide-out Drawer */
+  .sidebar {
+    z-index: 35;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(285px, 84vw);
+    border-radius: 0 18px 18px 0;
+    transform: translateX(-106%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-top: 26px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: grid;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: rgba(6, 5, 16, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .page-heading {
+    align-items: center;
+  }
+
+  .page-heading h2 {
+    font-size: 21px;
+  }
+
+  .page-heading p {
+    font-size: 11px;
+    max-width: 240px;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px 11px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar label {
+    flex: 0 0 auto;
+    min-width: 118px;
+  }
+
+  .filter-bar .date-filter {
+    min-width: 146px;
+  }
+
+  .filter-bar .custom-location {
+    min-width: 162px;
+  }
+
+  .calendar-card,
+  .daily-glance,
+  .upcoming-panel,
+  .panel-card {
+    padding: 13px;
+  }
+
+  .weekday-row,
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    min-height: 62px;
+    padding: 6px 4px 5px;
+    border-radius: 9px;
+  }
+
+  .calendar-day .gregorian {
+    font-size: 13px;
+  }
+
+  .calendar-day .tamil-date {
+    font-size: 8px;
+    margin-top: 4px;
+  }
+
+  .calendar-day .nakshatra-mini {
+    font-size: 7px;
+  }
+
+  .calendar-day .day-event {
+    font-size: 7px;
+    padding: 1px 3px;
+  }
+
+  .glance-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .upcoming-list {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .daily-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-modal {
+    width: 100vw;
+    max-width: none;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .detail-modal[open] {
+    animation: sheet-in 0.24s ease-out;
+  }
+
+  .modal-shell {
+    padding: 20px 15px 24px;
+  }
+
+  .detail-grid,
+  .detail-grid.cols-4,
+  .detail-grid.cols-3,
+  .detail-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Narrow phones: <= 410px */
+@media (max-width: 410px) {
+  .brand p {
+    display: none;
+  }
+
+  .location-control > span {
+    display: none;
+  }
+
+  .calendar-day {
+    min-height: 56px;
+  }
+
+  .calendar-day .gregorian {
+    font-size: 12px;
+  }
+
+  .calendar-day .nakshatra-mini {
+    display: none;
+  }
+
+  .year-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .topbar,
+  .sidebar,
+  .filter-bar,
+  .page-heading button,
+  .calendar-actions,
+  .upcoming-panel,
+  .app-footer,
+  .scrim,
+  .toast,
+  .modal-actions,
+  .modal-close {
+    display: none !important;
+  }
+
+  .workspace {
+    margin: 0;
+    padding: 0;
+  }
+
+  .backdrop {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #16131e;
+  }
+
+  .glass,
+  .festival-card,
+  .year-card,
+  .daily-card,
+  .calendar-day {
+    background: #fff;
+    color: #16131e;
+    box-shadow: none;
+    border: 1px solid #bbb;
+    backdrop-filter: none;
+  }
+}

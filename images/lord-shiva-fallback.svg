@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="cosmos" cx="58%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#3b1d7a"/>
+      <stop offset="32%" stop-color="#1e1344"/>
+      <stop offset="68%" stop-color="#0f0c24"/>
+      <stop offset="100%" stop-color="#080716"/>
+    </radialGradient>
+    <radialGradient id="auraGold" cx="58%" cy="34%" r="28%">
+      <stop offset="0%" stop-color="#EAA004" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#6A2BD8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6A2BD8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraMagenta" cx="22%" cy="76%" r="36%">
+      <stop offset="0%" stop-color="#B726CD" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e1344" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="62%" cy="22%" r="12%">
+      <stop offset="0%" stop-color="#EAA004" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#ED600A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#EAA004" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22174a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0b091c"/>
+    </linearGradient>
+    <linearGradient id="mountainNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15102d"/>
+      <stop offset="100%" stop-color="#070612"/>
+    </linearGradient>
+    <linearGradient id="shivaFill" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#0e0a20"/>
+      <stop offset="100%" stop-color="#05040d"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAA004" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#ED600A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6A2BD8" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Indigo Cosmic Backdrop -->
+  <rect width="1920" height="1080" fill="url(#cosmos)"/>
+  <rect width="1920" height="1080" fill="url(#auraGold)"/>
+  <rect width="1920" height="1080" fill="url(#auraMagenta)"/>
+  <rect width="1920" height="1080" fill="url(#moonGlow)"/>
+
+  <!-- Subtle Starfield -->
+  <g fill="#ffffff" opacity="0.55">
+    <circle cx="140" cy="120" r="1.4"/><circle cx="290" cy="210" r="1.1"/><circle cx="430" cy="95" r="1.6"/>
+    <circle cx="580" cy="160" r="1"/><circle cx="710" cy="80" r="1.5"/><circle cx="880" cy="145" r="1.1"/>
+    <circle cx="1420" cy="110" r="1.4"/><circle cx="1560" cy="195" r="1.2"/><circle cx="1710" cy="90" r="1.6"/>
+    <circle cx="1820" cy="240" r="1"/><circle cx="1630" cy="340" r="1.1"/><circle cx="1480" cy="270" r="0.9"/>
+    <circle cx="210" cy="350" r="1.2"/><circle cx="380" cy="410" r="0.9"/><circle cx="1780" cy="430" r="1.3"/>
+    <circle cx="1020" cy="95" r="1.3"/><circle cx="1290" cy="130" r="1"/><circle cx="660" cy="310" r="0.9"/>
+    <circle cx="490" cy="260" r="1.1"/><circle cx="1360" cy="370" r="0.9"/><circle cx="115" cy="460" r="1"/>
+  </g>
+  <g fill="#EAA004" opacity="0.65">
+    <circle cx="515" cy="140" r="1.8"/><circle cx="1640" cy="150" r="1.6"/>
+    <circle cx="960" cy="120" r="1.4"/><circle cx="1495" cy="180" r="1.5"/>
+    <circle cx="340" cy="285" r="1.3"/><circle cx="1750" cy="310" r="1.4"/>
+  </g>
+
+  <!-- Subtle Sacred Mandala Halo -->
+  <g transform="translate(1115,385)" opacity="0.22" fill="none" stroke="url(#goldRim)">
+    <circle r="310" stroke-width="1"/>
+    <circle r="272" stroke-width="0.7" stroke-dasharray="6 8"/>
+    <circle r="230" stroke-width="1.2"/>
+    <circle r="185" stroke-width="0.6" stroke-dasharray="2 10"/>
+    <g opacity="0.65">
+      <polygon points="0,-230 199,115 -199,115" stroke-width="0.8"/>
+      <polygon points="0,230 199,-115 -199,-115" stroke-width="0.8"/>
+    </g>
+    <g opacity="0.45">
+      <polygon points="0,-272 235,136 -235,136" stroke-width="0.6"/>
+      <polygon points="0,272 235,-136 -235,-136" stroke-width="0.6"/>
+    </g>
+  </g>
+
+  <!-- Himalayan Peaks (Far) -->
+  <path d="M0,760 L180,620 L310,695 L490,545 L670,690 L820,575 L960,660 L1120,530 L1320,670 L1490,560 L1660,665 L1810,590 L1920,660 L1920,1080 L0,1080 Z"
+        fill="url(#mountainFar)"/>
+
+  <!-- Distant Temple Gopuram Silhouettes -->
+  <g fill="#120c28" opacity="0.85">
+    <path d="M160,785 L165,710 L175,695 L185,710 L190,785 Z"/>
+    <path d="M150,785 L155,745 L200,745 L205,785 Z"/>
+    <path d="M1685,780 L1692,690 L1708,672 L1724,690 L1731,780 Z"/>
+    <path d="M1672,780 L1678,735 L1738,735 L1744,780 Z"/>
+  </g>
+
+  <!-- Meditating Lord Shiva Silhouette (Serene, Minimal, Regal) -->
+  <g transform="translate(1115, 585)">
+    <!-- Soft backlit halo behind crown -->
+    <circle cx="0" cy="-215" r="95" fill="#EAA004" opacity="0.16"/>
+    <circle cx="0" cy="-215" r="62" fill="#EAA004" opacity="0.12"/>
+
+    <!-- Trishul (Trident) beside right shoulder -->
+    <g stroke="url(#goldRim)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+      <line x1="168" y1="-285" x2="152" y2="215"/>
+      <path d="M140,-212 C136,-250 144,-268 152,-276 M196,-208 C200,-246 192,-264 184,-274 M140,-212 C142,-182 194,-180 196,-208"/>
+      <path d="M168,-285 L163,-315 L173,-315 Z" fill="#EAA004" fill-opacity="0.5" stroke="none"/>
+      <!-- Subtle Damaru hint -->
+      <path d="M150,-118 L174,-128 L172,-100 L148,-110 Z" fill="#EAA004" fill-opacity="0.22" stroke-width="1.8"/>
+    </g>
+
+    <!-- Sacred Crescent Moon on Crown -->
+    <path d="M36,-270 A28,28 0 1,1 7,-238 A22,22 0 1,0 36,-270 Z"
+          fill="#EAA004" opacity="0.88"/>
+
+    <!-- Body Silhouette in Padmasana -->
+    <path d="M0,-290
+             C18,-290 30,-275 30,-254
+             C38,-248 40,-234 34,-222
+             C40,-206 38,-182 28,-168
+             C35,-150 56,-132 95,-118
+             C130,-105 142,-70 132,-20
+             C126,12 118,32 146,56
+             C196,86 244,116 250,152
+             C254,180 225,198 168,200
+             L-168,200
+             C-225,198 -254,180 -250,152
+             C-244,116 -196,86 -146,56
+             C-118,32 -126,12 -132,-20
+             C-142,-70 -130,-105 -95,-118
+             C-56,-132 -35,-150 -28,-168
+             C-38,-182 -40,-206 -34,-222
+             C-40,-234 -38,-248 -30,-254
+             C-30,-275 -18,-290 0,-290 Z"
+          fill="url(#shivaFill)" stroke="url(#goldRim)" stroke-width="1.6"/>
+
+    <!-- Subtle Golden Third-Eye & Tripundra Hint -->
+    <line x1="-14" y1="-218" x2="14" y2="-218" stroke="#EAA004" stroke-width="1.1" opacity="0.48"/>
+    <line x1="-12" y1="-212" x2="12" y2="-212" stroke="#EAA004" stroke-width="0.9" opacity="0.38"/>
+    <ellipse cx="0" cy="-205" rx="2.5" ry="4.5" fill="#ED600A" opacity="0.65"/>
+
+    <!-- Subtle Rudraksha / Garland Arc -->
+    <path d="M-38,-126 Q0,-86 38,-126" fill="none" stroke="#EAA004" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.42"/>
+  </g>
+
+  <!-- Near Mountains / Ground Mist -->
+  <path d="M0,845 Q320,760 660,825 T1360,810 T1920,835 L1920,1080 L0,1080 Z"
+        fill="url(#mountainNear)"/>
+  <ellipse cx="1115" cy="835" rx="680" ry="95" fill="#6A2BD8" opacity="0.1"/>
+</svg>

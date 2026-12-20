@@ -1,0 +1,44 @@
+:root {
+  /* Seven Brand Colors ONLY */
+  --red: #DC2625;
+  --orange: #ED600A;
+  --gold: #EAA004;
+  --green: #1C9D4B;
+  --blue: #2764F4;
+  --magenta: #B726CD;
+  --indigo: #6A2BD8;
+
+  /* Neutrals derived from Indigo atmosphere */
+  --ink: #f6f4fc;
+  --muted: #b6b1cb;
+  --page: #0c0a1d;
+  --glass: rgba(24, 20, 46, 0.72);
+  --glass-strong: rgba(20, 17, 40, 0.92);
+  --surface-soft: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.085);
+  --line: rgba(255, 255, 255, 0.11);
+
+  /* Neumorphic + Glass depth */
+  --neu-raise: 6px 6px 16px rgba(4, 3, 14, 0.45), -3px -3px 10px rgba(106, 43, 216, 0.09);
+  --neu-inset: inset 2px 2px 6px rgba(4, 3, 14, 0.42), inset -1px -1px 4px rgba(255, 255, 255, 0.04);
+  --shadow: 0 20px 52px rgba(4, 3, 14, 0.42);
+  --radius: 18px;
+  --radius-sm: 11px;
+
+  --font: 'DM Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+  --tamil: 'Noto Sans Tamil', 'DM Sans', sans-serif;
+}
+
+body.light {
+  --ink: #221d36;
+  --muted: #5d5575;
+  --page: #ebe7f4;
+  --glass: rgba(252, 250, 255, 0.84);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-soft: rgba(106, 43, 216, 0.045);
+  --surface-hover: rgba(106, 43, 216, 0.09);
+  --line: rgba(106, 43, 216, 0.14);
+  --neu-raise: 6px 6px 14px rgba(106, 43, 216, 0.10), -4px -4px 10px rgba(255, 255, 255, 0.88);
+  --neu-inset: inset 2px 2px 5px rgba(106, 43, 216, 0.10), inset -2px -2px 5px rgba(255, 255, 255, 0.82);
+  --shadow: 0 16px 42px rgba(106, 43, 216, 0.12);
+}

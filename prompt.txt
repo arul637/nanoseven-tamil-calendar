@@ -1,0 +1,18 @@
+hey everything is OK there is little bug 
+
+1. right now i am in dashboard, when i click festival two times only it will moves to festival pane, when i click yearly calander againt it moves to dashboard after only it after two times only it moves to yearly calander 
+
+2. the filter option, if i select the month then automatically need to switch over to that month, need not to wait for pressing enter, remove the enter button in filter section that is not nice, if i select jan then the calender need to move to jan, if i select the year 2050 then it need to display jan 2050 because jan is previously selected 
+
+3. the print setup for year calander is not nice i need perfec print setup with colorful it showing the buttons also in print setup 
+
+4. hey use icons for ammavasai moon icon, like that kiruthigai for star icon use icons so user can easily identify the ferstivals and important dates 
+
+5. the settings page is not perfectly aligned UI i need perfect UI make the adjustment 
+
+6. there is no difference between today and important dates, need to highlight the difference between them,use only dark theme use perfect glassmorphism and neaumorphism this color you have given that is not nice adjust it use iphone look mac os glass look which is pretty awesome 
+
+7. in mobile look everything is totally collapsed 
+
+8. do the manual testing yourself and check for corrections, use your google brain to validate weather the mathemetics is correct or not test with 10 different year 10 different dates weather our calender it predicting perfectly or not 
+

@@ -1,0 +1,226 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Main Lord Shiva devotional background (uses .jpg if provided, falls back cleanly to vector art) */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(115deg, rgba(12, 10, 29, 0.82), rgba(20, 14, 44, 0.62) 55%, rgba(12, 10, 29, 0.78)),
+    url('../images/lord-shiva-background.jpg') center/cover no-repeat,
+    url('../images/lord-shiva-fallback.svg') center/cover no-repeat;
+}
+
+body.light .backdrop {
+  background:
+    linear-gradient(125deg, rgba(240, 236, 250, 0.88), rgba(232, 226, 246, 0.82) 55%, rgba(246, 240, 232, 0.88)),
+    url('../images/lord-shiva-background.jpg') center/cover no-repeat,
+    url('../images/lord-shiva-fallback.svg') center/cover no-repeat;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.workspace {
+  margin-left: 244px;
+  padding: 96px 32px 26px;
+  max-width: 1720px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  background: var(--surface-soft);
+  box-shadow: var(--neu-raise);
+  font-weight: 600;
+  font-size: 12px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.button:hover {
+  background: var(--surface-hover);
+  border-color: rgba(234, 160, 4, 0.4);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: var(--neu-inset);
+}
+
+.button-primary,
+.button-active {
+  background: linear-gradient(135deg, rgba(106, 43, 216, 0.82), rgba(106, 43, 216, 0.56));
+  border-color: rgba(106, 43, 216, 0.72);
+  color: #fff;
+}
+
+.button-gold {
+  background: linear-gradient(135deg, rgba(234, 160, 4, 0.24), rgba(237, 96, 10, 0.16));
+  border-color: rgba(234, 160, 4, 0.5);
+  color: var(--gold);
+}
+
+.button-danger {
+  border-color: rgba(220, 38, 37, 0.48);
+  color: #ff9c9b;
+}
+
+body.light .button-danger {
+  color: var(--red);
+}
+
+.text-link {
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.pill-red { background: rgba(220, 38, 37, 0.18); color: #ff8e8d; border-color: rgba(220, 38, 37, 0.35); }
+.pill-orange { background: rgba(237, 96, 10, 0.18); color: #ffb27d; border-color: rgba(237, 96, 10, 0.36); }
+.pill-gold { background: rgba(234, 160, 4, 0.18); color: var(--gold); border-color: rgba(234, 160, 4, 0.38); }
+.pill-green { background: rgba(28, 157, 75, 0.18); color: #7ee3a2; border-color: rgba(28, 157, 75, 0.38); }
+.pill-blue { background: rgba(39, 100, 244, 0.18); color: #92b6ff; border-color: rgba(39, 100, 244, 0.38); }
+.pill-magenta { background: rgba(183, 38, 205, 0.18); color: #ef9aff; border-color: rgba(183, 38, 205, 0.38); }
+.pill-indigo { background: rgba(106, 43, 216, 0.22); color: #cbb2ff; border-color: rgba(106, 43, 216, 0.42); }
+
+body.light .pill-red { color: var(--red); }
+body.light .pill-orange { color: #b84400; }
+body.light .pill-gold { color: #9c6700; }
+body.light .pill-green { color: #127034; }
+body.light .pill-blue { color: #1648b8; }
+body.light .pill-magenta { color: #831496; }
+body.light .pill-indigo { color: var(--indigo); }
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 24px 4px 4px;
+}
+
+.app-footer span:first-child {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.scrim {
+  display: none;
+}
+
+.mt-14 { margin-top: 14px; }
+.mt-18 { margin-top: 18px; }
+.tamil-text { font-family: var(--tamil); }
+.muted-inline { color: var(--muted); font-size: 11px; }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid rgba(234, 160, 4, 0.42);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.error {
+  border-color: rgba(220, 38, 37, 0.65);
+  color: #ffb2b1;
+}

@@ -1,0 +1,229 @@
+.weekday-row,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.weekday-row {
+  margin: 18px 0 8px;
+}
+
+.weekday-row div {
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+}
+
+.weekday-row div.sun {
+  color: var(--orange);
+}
+
+.calendar-day {
+  position: relative;
+  min-width: 0;
+  min-height: 86px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  box-shadow: var(--neu-raise);
+  padding: 8px 8px 7px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.calendar-day:hover {
+  background: var(--surface-hover);
+  border-color: rgba(234, 160, 4, 0.45);
+  transform: translateY(-2px);
+}
+
+.calendar-day:active {
+  box-shadow: var(--neu-inset);
+  transform: translateY(0);
+}
+
+.calendar-day.outside {
+  opacity: 0.34;
+}
+
+.calendar-day .day-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-day .gregorian {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.calendar-day.is-sunday .gregorian {
+  color: var(--orange);
+}
+
+.moon-glyph {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.moon-glyph.new {
+  color: var(--indigo);
+}
+
+.moon-glyph.full {
+  color: var(--gold);
+}
+
+.calendar-day .tamil-date {
+  font-family: var(--tamil);
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-day .nakshatra-mini {
+  font-family: var(--tamil);
+  font-size: 8.5px;
+  color: var(--magenta);
+  opacity: 0.92;
+  margin-top: 2px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-day .day-event {
+  font-size: 8.5px;
+  font-weight: 600;
+  margin-top: auto;
+  padding: 2px 5px;
+  border-radius: 5px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(106, 43, 216, 0.2);
+  color: var(--ink);
+}
+
+/* Visual States */
+.calendar-day.today {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(234, 160, 4, 0.55), var(--neu-raise);
+}
+
+.calendar-day.today .gregorian {
+  color: var(--gold);
+}
+
+.calendar-day.selected {
+  background: linear-gradient(145deg, rgba(106, 43, 216, 0.36), rgba(106, 43, 216, 0.14));
+  border-color: rgba(106, 43, 216, 0.85);
+}
+
+.calendar-day.state-major {
+  border-color: rgba(220, 38, 37, 0.62);
+  background: linear-gradient(155deg, rgba(220, 38, 37, 0.20), rgba(24, 20, 46, 0.35));
+}
+
+body.light .calendar-day.state-major {
+  background: linear-gradient(155deg, rgba(220, 38, 37, 0.14), rgba(255, 255, 255, 0.65));
+}
+
+.calendar-day.state-major .day-event {
+  background: rgba(220, 38, 37, 0.28);
+  color: #ffb2b1;
+}
+
+body.light .calendar-day.state-major .day-event {
+  color: var(--red);
+}
+
+.calendar-day.state-festival-orange {
+  border-color: rgba(237, 96, 10, 0.55);
+  background: linear-gradient(155deg, rgba(237, 96, 10, 0.16), rgba(24, 20, 46, 0.25));
+}
+
+.calendar-day.state-festival-orange .day-event {
+  background: rgba(237, 96, 10, 0.24);
+  color: #ffc299;
+}
+
+body.light .calendar-day.state-festival-orange .day-event {
+  color: #b84400;
+}
+
+.calendar-day.state-festival-gold .day-event,
+.calendar-day.state-pournami .day-event {
+  background: rgba(234, 160, 4, 0.22);
+  color: var(--gold);
+}
+
+.calendar-day.state-ekadashi {
+  border-color: rgba(237, 96, 10, 0.42);
+}
+
+.calendar-day.state-ekadashi .day-event {
+  background: rgba(220, 38, 37, 0.2);
+  color: #ffa5a4;
+}
+
+body.light .calendar-day.state-ekadashi .day-event {
+  color: var(--red);
+}
+
+.calendar-day.state-amavasai {
+  border-color: rgba(106, 43, 216, 0.5);
+}
+
+.calendar-day.state-amavasai .day-event {
+  background: rgba(106, 43, 216, 0.28);
+  color: #d6c2ff;
+}
+
+body.light .calendar-day.state-amavasai .day-event {
+  color: var(--indigo);
+}
+
+.calendar-day.state-krithigai .day-event {
+  background: rgba(183, 38, 205, 0.22);
+  color: #f3afff;
+}
+
+body.light .calendar-day.state-krithigai .day-event {
+  color: #831496;
+}
+
+.calendar-day.state-pradosham .day-event {
+  background: rgba(106, 43, 216, 0.22);
+  color: #cbb2ff;
+}
+
+body.light .calendar-day.state-pradosham .day-event {
+  color: var(--indigo);
+}
+
+.calendar-day.state-ingress .day-event {
+  background: rgba(39, 100, 244, 0.22);
+  color: #9ec0ff;
+}
+
+body.light .calendar-day.state-ingress .day-event {
+  color: #1648b8;
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f26">
+  <meta name="description" content="Tamil Panchangam — Location-aware astronomical Tamil calendar calculating Amavasai, Pournami, Krithigai, Ekadashi, Pradosham, and major festivals dynamically.">
+  <title>Tamil Panchangam — Divine Calendar</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <div class="brand">
+      <div class="logo-placeholder" aria-label="Application logo placeholder" title="Replace images/logo.svg with your custom logo">
+        <img src="images/logo.svg" alt="Tamil Panchangam logo">
+      </div>
+      <div>
+        <h1 id="app-title">Tamil Panchangam</h1>
+        <p id="app-subtitle">Divine Calendar <span>•</span> Accurate Predictions</p>
+      </div>
+    </div>
+    <div class="header-tools">
+      <span class="city-badge" id="city-badge" title="Selected city">Chennai</span>
+      <button type="button" id="language-toggle" class="tool-button" aria-label="Switch language">தமிழ்</button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle light and dark theme">☼</button>
+      <label class="location-control" title="Select city">
+        <span aria-hidden="true">⌖</span>
+        <select id="location-select" aria-label="Location"></select>
+      </label>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar glass" id="sidebar" aria-label="Sidebar navigation">
+    <div class="side-label" id="menu-label">MENU</div>
+    <nav id="primary-nav" aria-label="Main navigation"></nav>
+    <div class="sidebar-note">
+      <span aria-hidden="true">☾</span>
+      <p>Calculated live<br><b>in cosmic rhythm.</b></p>
+    </div>
+    <button type="button" class="sidebar-close icon-button" id="sidebar-close" aria-label="Close navigation">×</button>
+  </aside>
+
+  <main class="workspace">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow" id="page-eyebrow">YOUR DAILY GUIDE</div>
+        <h2 id="page-title">Dashboard</h2>
+        <p id="page-subtitle">Astronomically calculated Tamil dates, panchangam, and future observances.</p>
+      </div>
+      <button type="button" class="button button-gold" id="today-button">◎ <span id="today-btn-text">Today</span></button>
+    </div>
+
+    <section class="filter-bar glass" id="filter-bar" aria-label="Calendar filters">
+      <label>
+        <span data-i18n="year">YEAR</span>
+        <select id="year-select" aria-label="Year"></select>
+      </label>
+      <label class="jump-year-filter">
+        <span>1950–2100</span>
+        <div class="mini-input-row">
+          <input type="number" id="custom-year-input" min="1950" max="2100" placeholder="e.g. 2040" aria-label="Enter any year 1950 to 2100">
+          <button type="button" class="icon-button" id="jump-year-btn" title="Jump to year" aria-label="Jump to year">↵</button>
+        </div>
+      </label>
+      <label>
+        <span data-i18n="month">MONTH</span>
+        <select id="month-select" aria-label="Month"></select>
+      </label>
+      <label class="date-filter">
+        <span data-i18n="date">DATE</span>
+        <input type="date" id="date-select" aria-label="Specific date">
+      </label>
+      <label class="custom-location">
+        <span data-i18n="coords">LAT / LNG</span>
+        <div class="mini-input-row">
+          <input id="coordinates" type="text" inputmode="decimal" aria-label="Custom latitude and longitude" placeholder="13.08, 80.27">
+          <button type="button" class="icon-button clear-coords" id="apply-coordinates" title="Apply coordinates" aria-label="Apply coordinates">↵</button>
+        </div>
+      </label>
+    </section>
+
+    <section class="dashboard-grid" id="dashboard-view">
+      <div class="main-column">
+        <article class="calendar-card glass">
+          <div class="calendar-toolbar">
+            <div>
+              <div class="eyebrow"><span data-i18n="solarMonth">SOLAR MONTH</span> • <span id="tamil-month-label">—</span></div>
+              <h3 id="calendar-title"></h3>
+            </div>
+            <div class="calendar-actions">
+              <button type="button" class="icon-button" id="prev-month" aria-label="Previous month">←</button>
+              <button type="button" class="icon-button" id="next-month" aria-label="Next month">→</button>
+            </div>
+          </div>
+          <div class="weekday-row" id="weekday-row"></div>
+          <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Monthly calendar"></div>
+          <div class="calendar-legend" id="calendar-legend"></div>
+        </article>
+
+        <article class="daily-glance glass" id="daily-glance">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow" data-i18n="selectedDay">SELECTED DAY</div>
+              <h3 id="glance-date">—</h3>
+            </div>
+            <button type="button" class="text-link" id="open-daily">Full details ↗</button>
+          </div>
+          <div class="glance-stats" id="glance-stats"></div>
+          <div id="glance-event" class="glance-event"></div>
+        </article>
+      </div>
+
+      <aside class="upcoming-panel glass" id="upcoming-panel">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" id="upcoming-eyebrow">NEXT OBSERVANCES</div>
+            <h3 id="upcoming-title">Coming up</h3>
+          </div>
+          <button type="button" class="text-link" id="view-all-festivals">View all ↗</button>
+        </div>
+        <div id="upcoming-list" class="upcoming-list"></div>
+      </aside>
+    </section>
+
+    <section id="secondary-view" class="secondary-view hidden"></section>
+
+    <footer class="app-footer">
+      <span>Tamil Panchangam</span>
+      <span id="footer-note">Calculated locally with Astronomy Engine (MIT) &amp; Lahiri Chitrapaksha ayanamsa.</span>
+    </footer>
+  </main>
+
+  <dialog id="day-modal" class="detail-modal" aria-label="Panchangam details">
+    <div class="modal-shell">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close details">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="festival-modal" class="detail-modal" aria-label="Festival details">
+    <div class="modal-shell">
+      <button type="button" id="festival-modal-close" class="modal-close" aria-label="Close festival details">×</button>
+      <div id="festival-modal-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/astronomy.browser.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
