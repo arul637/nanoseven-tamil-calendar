@@ -9,7 +9,7 @@ export function mountNavigation(root, currentPage, onSelect, lang) {
   root.innerHTML = NAV.map(
     (item) => `
       <a href="#${item.id}" class="nav-item${currentPage === item.id ? ' active' : ''}" data-page="${item.id}" ${currentPage === item.id ? 'aria-current="page"' : ''}>
-        <span class="nav-icon" aria-hidden="true">${item.icon}</span>
+        <span class="nav-icon" aria-hidden="true"><i class="bi ${item.icon}"></i></span>
         <span class="nav-text">${t(lang, item.label)}</span>
       </a>
     `

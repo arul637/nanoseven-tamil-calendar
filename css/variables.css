@@ -11,12 +11,12 @@
   /* Neutrals derived from Indigo atmosphere */
   --ink: #f6f4fc;
   --muted: #b6b1cb;
-  --page: #0c0a1d;
-  --glass: rgba(24, 20, 46, 0.72);
-  --glass-strong: rgba(20, 17, 40, 0.92);
+  --page: #050608;
+  --glass: rgba(17, 19, 23, 0.82);
+  --glass-strong: rgba(12, 14, 17, 0.96);
   --surface-soft: rgba(255, 255, 255, 0.045);
   --surface-hover: rgba(255, 255, 255, 0.085);
-  --line: rgba(255, 255, 255, 0.11);
+  --line: rgba(255, 255, 255, 0.12);
 
   /* Neumorphic + Glass depth */
   --neu-raise: 6px 6px 16px rgba(4, 3, 14, 0.45), -3px -3px 10px rgba(106, 43, 216, 0.09);

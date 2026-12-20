@@ -185,10 +185,19 @@
   }
 
   .calendar-day {
-    min-height: 62px;
-    padding: 6px 4px 5px;
-    border-radius: 9px;
+    min-height: 46px;
+    padding: 5px 2px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
   }
+
+  .calendar-day .day-top { justify-content: center; gap: 2px; }
+  .calendar-day .today-marker { position: absolute; top: 2px; right: 2px; margin: 0; font-size: 5px; }
+  .calendar-day .tamil-date,
+  .calendar-day .nakshatra-mini,
+  .calendar-day .day-event { display: none; }
+  .calendar-day .moon-glyph { font-size: 12px; }
 
   .calendar-day .gregorian {
     font-size: 13px;
@@ -267,16 +276,11 @@
     display: none;
   }
 
-  .calendar-day {
-    min-height: 56px;
-  }
+  .weekday-row, .calendar-grid { gap: 2px; }
+  .calendar-day { min-height: 42px; padding: 3px 1px; }
 
   .calendar-day .gregorian {
     font-size: 12px;
-  }
-
-  .calendar-day .nakshatra-mini {
-    display: none;
   }
 
   .year-grid {

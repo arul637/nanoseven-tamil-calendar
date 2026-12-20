@@ -3,7 +3,6 @@
  */
 
 import { AYANAMSA_OPTIONS } from './astronomy.js';
-import { TIMEZONES } from './config.js';
 import { t } from './language.js';
 
 export function applyTheme() {
@@ -48,38 +47,6 @@ export function renderSettingsView(root, state, actions) {
       </article>
 
       <article class="glass panel-card">
-        <div class="eyebrow">${lang === 'ta' ? 'ஊர் & நேர மண்டலம்' : 'OBSERVER COORDINATES'}</div>
-        <h3>${lang === 'ta' ? 'தனிப்பயன் ஊர் அமைப்பு' : 'Custom Location & Timezone'}</h3>
-        <div class="form-stack">
-          <label class="field-label">
-            <span>${lang === 'ta' ? 'ஊர் பெயர்' : 'Location Name'}</span>
-            <input type="text" id="setting-loc-name" value="${escapeAttr(state.location.name)}" placeholder="e.g. Thanjavur">
-          </label>
-          <div class="form-row-2">
-            <label class="field-label">
-              <span>${lang === 'ta' ? 'அட்சரேகை (Lat)' : 'Latitude'}</span>
-              <input type="number" step="0.0001" id="setting-lat" value="${state.location.lat}">
-            </label>
-            <label class="field-label">
-              <span>${lang === 'ta' ? 'தீர்க்கரேகை (Lon)' : 'Longitude'}</span>
-              <input type="number" step="0.0001" id="setting-lon" value="${state.location.lon}">
-            </label>
-          </div>
-          <label class="field-label">
-            <span>${lang === 'ta' ? 'நேர மண்டலம் (IANA)' : 'Timezone (IANA)'}</span>
-            <select id="setting-tz">
-              ${Array.from(new Set([state.location.timezone, ...TIMEZONES])).map(
-                (tz) => `<option value="${tz}" ${state.location.timezone === tz ? 'selected' : ''}>${tz}</option>`
-              ).join('')}
-            </select>
-          </label>
-          <div class="btn-row">
-            <button type="button" class="button button-primary" id="setting-save-loc">${t(lang, 'saveLocation')}</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="glass panel-card">
         <div class="eyebrow">${lang === 'ta' ? 'தோற்றம்' : 'APPEARANCE'}</div>
         <h3>${lang === 'ta' ? 'மொழி & தீம்' : 'Language & Theme'}</h3>
         <div class="form-stack">
@@ -106,13 +73,6 @@ export function renderSettingsView(root, state, actions) {
   root.querySelector('#setting-ekadashi').addEventListener('change', (e) => {
     actions.updateSettings({ ekadashiTradition: e.target.value });
   });
-  root.querySelector('#setting-save-loc').addEventListener('click', () => {
-    const name = root.querySelector('#setting-loc-name').value.trim() || 'Custom Location';
-    const lat = Number(root.querySelector('#setting-lat').value);
-    const lon = Number(root.querySelector('#setting-lon').value);
-    const tz = root.querySelector('#setting-tz').value;
-    actions.applyCustomLocation(`${lat}, ${lon}`, tz, name);
-  });
   root.querySelectorAll('[data-theme-pick]').forEach((btn) =>
     btn.addEventListener('click', () => actions.setTheme(btn.dataset.themePick))
   );
@@ -121,8 +81,4 @@ export function renderSettingsView(root, state, actions) {
   );
   root.querySelector('#setting-clear-cache').addEventListener('click', () => actions.clearCache());
   root.querySelector('#setting-reset').addEventListener('click', () => actions.resetAll());
-}
-
-function escapeAttr(str) {
-  return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }

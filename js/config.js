@@ -49,14 +49,14 @@ export const TIMEZONES = [
 ];
 
 export const NAV = [
-  { id: 'dashboard', icon: '◈', label: 'Dashboard' },
-  { id: 'calendar', icon: '▦', label: 'Calendar' },
-  { id: 'festivals', icon: '✦', label: 'Festivals' },
-  { id: 'yearly', icon: '▤', label: 'Yearly Calendar' },
-  { id: 'daily', icon: '☾', label: 'Daily Panchangam' },
-  { id: 'important', icon: '✧', label: 'Important Days' },
-  { id: 'settings', icon: '⚙', label: 'Settings' },
-  { id: 'about', icon: 'ⓘ', label: 'About' },
+  { id: 'dashboard', icon: 'bi-grid-1x2-fill', label: 'Dashboard' },
+  { id: 'calendar', icon: 'bi-calendar3', label: 'Calendar' },
+  { id: 'festivals', icon: 'bi-stars', label: 'Festivals' },
+  { id: 'yearly', icon: 'bi-calendar-range', label: 'Yearly Calendar' },
+  { id: 'daily', icon: 'bi-moon-stars-fill', label: 'Daily Panchangam' },
+  { id: 'important', icon: 'bi-bookmark-star-fill', label: 'Important Days' },
+  { id: 'settings', icon: 'bi-sliders2', label: 'Settings' },
+  { id: 'about', icon: 'bi-info-circle-fill', label: 'About' },
 ];
 
 export const CATEGORIES = [

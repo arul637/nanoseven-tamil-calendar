@@ -43,7 +43,9 @@ import { clearTamilCalendarCache } from './tamil-calendar.js';
 function initApp() {
   const settings = readSettings();
   settings.theme = 'dark';
-  const location = resolveLocation(settings.locationName, settings.customLocation);
+  settings.locationName = 'Chennai';
+  settings.customLocation = null;
+  const location = resolveLocation('Chennai', null);
   const today = todayInTimezone(location.timezone);
 
   const initialYear = settings.selectedYear ?? today.getFullYear();
@@ -72,8 +74,6 @@ function initApp() {
     scrim: document.getElementById('scrim'),
     nav: document.getElementById('primary-nav'),
     langToggle: document.getElementById('language-toggle'),
-    themeToggle: document.getElementById('theme-toggle'),
-    cityBadge: document.getElementById('city-badge'),
     todayBtn: document.getElementById('today-button'),
     todayBtnText: document.getElementById('today-btn-text'),
     pageEyebrow: document.getElementById('page-eyebrow'),
@@ -83,11 +83,6 @@ function initApp() {
     filterYear: document.getElementById('year-select'),
     filterMonth: document.getElementById('month-select'),
     filterDate: document.getElementById('date-select'),
-    filterLocation: document.getElementById('location-select'),
-    filterCoords: document.getElementById('coordinates'),
-    applyCoords: document.getElementById('apply-coordinates'),
-    customYearInput: document.getElementById('custom-year-input'),
-    jumpYearBtn: document.getElementById('jump-year-btn'),
     dashboardView: document.getElementById('dashboard-view'),
     secondaryView: document.getElementById('secondary-view'),
     upcomingPanel: document.getElementById('upcoming-panel'),
@@ -127,7 +122,7 @@ function initApp() {
   }
 
   function resolveInitialPage() {
-    const hash = (location.hash || '').replace('#', '').trim();
+    const hash = (window.location.hash || '').replace('#', '').trim();
     const valid = ['dashboard', 'calendar', 'festivals', 'yearly', 'daily', 'important', 'settings', 'about'];
     return valid.includes(hash) ? hash : 'dashboard';
   }
@@ -149,8 +144,6 @@ function initApp() {
     if (els.subApp) els.subApp.textContent = t(lang, 'appSubtitle');
     if (els.menuLabel) els.menuLabel.textContent = t(lang, 'menu');
     if (els.langToggle) els.langToggle.textContent = lang === 'en' ? 'தமிழ்' : 'English';
-    if (els.themeToggle) els.themeToggle.textContent = state.settings.theme === 'dark' ? '☼' : '☾';
-    if (els.cityBadge) els.cityBadge.textContent = lang === 'ta' ? (state.location.tamilName || state.location.name) : state.location.name;
     if (els.todayBtnText) els.todayBtnText.textContent = t(lang, 'today');
     if (els.upcomingEyebrow) els.upcomingEyebrow.textContent = t(lang, 'markMoment');
     if (els.upcomingTitle) els.upcomingTitle.textContent = t(lang, 'comingUp');
@@ -224,8 +217,6 @@ function initApp() {
         year: els.filterYear,
         month: els.filterMonth,
         date: els.filterDate,
-        location: els.filterLocation,
-        coordinates: els.filterCoords,
       },
       state
     );
@@ -347,11 +338,6 @@ function initApp() {
       year: els.filterYear,
       month: els.filterMonth,
       date: els.filterDate,
-      location: els.filterLocation,
-      coordinates: els.filterCoords,
-      applyCoordinates: els.applyCoords,
-      customYearInput: els.customYearInput,
-      jumpYearBtn: els.jumpYearBtn,
     };
   }
 

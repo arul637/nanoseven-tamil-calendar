@@ -47,7 +47,7 @@ a:focus-visible,
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(115deg, rgba(12, 10, 29, 0.82), rgba(20, 14, 44, 0.62) 55%, rgba(12, 10, 29, 0.78)),
+    linear-gradient(115deg, rgba(5, 6, 8, 0.90), rgba(10, 13, 18, 0.78) 55%, rgba(5, 6, 8, 0.92)),
     url('../images/lord-shiva-background.jpg') center/cover no-repeat,
     url('../images/lord-shiva-fallback.svg') center/cover no-repeat;
 }
