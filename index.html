@@ -29,7 +29,6 @@
     <div class="header-tools">
       <span class="city-badge" id="city-badge" title="Selected city">Chennai</span>
       <button type="button" id="language-toggle" class="tool-button" aria-label="Switch language">தமிழ்</button>
-      <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle light and dark theme">☼</button>
       <label class="location-control" title="Select city">
         <span aria-hidden="true">⌖</span>
         <select id="location-select" aria-label="Location"></select>
@@ -68,7 +67,7 @@
         <span>1950–2100</span>
         <div class="mini-input-row">
           <input type="number" id="custom-year-input" min="1950" max="2100" placeholder="e.g. 2040" aria-label="Enter any year 1950 to 2100">
-          <button type="button" class="icon-button" id="jump-year-btn" title="Jump to year" aria-label="Jump to year">↵</button>
+          <span class="sr-only">Enter a valid year to jump</span>
         </div>
       </label>
       <label>

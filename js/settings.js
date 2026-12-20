@@ -6,11 +6,10 @@ import { AYANAMSA_OPTIONS } from './astronomy.js';
 import { TIMEZONES } from './config.js';
 import { t } from './language.js';
 
-export function applyTheme(theme) {
-  const isLight = theme === 'light';
-  document.body.classList.toggle('light', isLight);
+export function applyTheme() {
+  document.body.classList.remove('light');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isLight ? '#edeaf6' : '#120f26');
+  if (meta) meta.setAttribute('content', '#120f26');
 }
 
 export function renderSettingsView(root, state, actions) {
@@ -84,10 +83,7 @@ export function renderSettingsView(root, state, actions) {
         <div class="eyebrow">${lang === 'ta' ? 'தோற்றம்' : 'APPEARANCE'}</div>
         <h3>${lang === 'ta' ? 'மொழி & தீம்' : 'Language & Theme'}</h3>
         <div class="form-stack">
-          <div class="toggle-group">
-            <button type="button" class="button ${s.theme === 'dark' ? 'button-active' : ''}" data-theme-pick="dark">☾ ${lang === 'ta' ? 'இருள் தீம்' : 'Dark Mode'}</button>
-            <button type="button" class="button ${s.theme === 'light' ? 'button-active' : ''}" data-theme-pick="light">☼ ${lang === 'ta' ? 'ஒளி தீம்' : 'Light Mode'}</button>
-          </div>
+          <p class="theme-note">☾ ${lang === 'ta' ? 'இருண்ட கண்ணாடி தோற்றம் செயலில் உள்ளது' : 'Dark glass appearance is active.'}</p>
           <div class="toggle-group">
             <button type="button" class="button ${lang === 'en' ? 'button-active' : ''}" data-lang-pick="en">English</button>
             <button type="button" class="button ${lang === 'ta' ? 'button-active' : ''}" data-lang-pick="ta">தமிழ்</button>

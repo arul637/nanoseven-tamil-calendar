@@ -131,14 +131,15 @@ export function renderCalendar(state, els, callbacks) {
     const nakText = lang === 'ta' ? p.nakshatra.tamil : p.nakshatra.name;
     const eventText = badge ? (lang === 'ta' ? badge.ta : badge.name) : '';
     const extraCount = p.events.length > 1 ? p.events.length - 1 : 0;
+    const eventIcon = badge?.id === 'krithigai' ? '✦ ' : '';
 
     // Tiny icons for moon phases / key observances
     const hasAmavasai = p.events.some((e) => e.id === 'amavasai');
     const hasPournami = p.events.some((e) => e.id === 'pournami');
     const moonDot = hasAmavasai
-      ? '<span class="moon-glyph new" title="Amavasai">●</span>'
+      ? '<span class="moon-glyph new" title="Amavasai" aria-label="Amavasai">🌑</span>'
       : hasPournami
-        ? '<span class="moon-glyph full" title="Pournami">○</span>'
+        ? '<span class="moon-glyph full" title="Pournami" aria-label="Pournami">🌕</span>'
         : '';
 
     const ariaParts = [dk, `${p.tamil.monthEnglish} ${p.tamil.day}`, p.nakshatra.name];
@@ -155,13 +156,14 @@ export function renderCalendar(state, els, callbacks) {
       >
         <div class="day-top">
           <b class="gregorian">${cd}</b>
+          ${isToday ? '<span class="today-marker">Today</span>' : ''}
           ${moonDot}
         </div>
         <span class="tamil-date">${tamilText}</span>
         <span class="nakshatra-mini">${nakText}</span>
         ${
           eventText
-            ? `<span class="day-event ${badge.importance === 'Major' ? 'major' : ''}" title="${escapeTitle(p.events.map((e) => e.name).join(' • '))}">${eventText}${extraCount ? ` +${extraCount}` : ''}</span>`
+            ? `<span class="day-event ${badge.importance === 'Major' ? 'major' : ''}" title="${escapeTitle(p.events.map((e) => e.name).join(' • '))}">${eventIcon}${eventText}${extraCount ? ` +${extraCount}` : ''}</span>`
             : ''
         }
       </button>

@@ -42,6 +42,7 @@ import { clearTamilCalendarCache } from './tamil-calendar.js';
 
 function initApp() {
   const settings = readSettings();
+  settings.theme = 'dark';
   const location = resolveLocation(settings.locationName, settings.customLocation);
   const today = todayInTimezone(location.timezone);
 
@@ -472,12 +473,6 @@ function initApp() {
     state.language = state.language === 'en' ? 'ta' : 'en';
     state.settings = saveSettings({ language: state.language });
     populateFilterOptions(filterEls(), state);
-    renderCurrentView();
-  });
-
-  els.themeToggle.addEventListener('click', () => {
-    const next = state.settings.theme === 'dark' ? 'light' : 'dark';
-    state.settings = saveSettings({ theme: next });
     renderCurrentView();
   });
 

@@ -303,6 +303,25 @@
     display: none !important;
   }
 
+  .page-tools .tool-right,
+  .page-tools .icon-button {
+    display: none !important;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .year-card,
+  .panel-card {
+    break-inside: avoid;
+  }
+
+  .data-table {
+    font-size: 10pt;
+  }
+
   .workspace {
     margin: 0;
     padding: 0;
@@ -315,6 +334,8 @@
   body {
     background: #fff;
     color: #16131e;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .glass,
@@ -328,4 +349,21 @@
     border: 1px solid #bbb;
     backdrop-filter: none;
   }
+
+  .year-card:nth-child(3n + 1) { background: #f4f0ff; }
+  .year-card:nth-child(3n + 2) { background: #eef5ff; }
+  .year-card:nth-child(3n) { background: #fff7e8; }
+  .year-card .pill { color: #35264f; border-color: #a597bd; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

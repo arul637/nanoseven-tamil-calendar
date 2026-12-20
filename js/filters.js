@@ -91,7 +91,7 @@ export function bindFilterEvents(els, callbacks) {
     }
   });
 
-  if (els.jumpYearBtn && els.customYearInput) {
+  if (els.customYearInput) {
     const jump = () => {
       const y = parseInt(els.customYearInput.value, 10);
       if (Number.isFinite(y) && y >= YEAR_MIN && y <= YEAR_MAX) {
@@ -99,7 +99,7 @@ export function bindFilterEvents(els, callbacks) {
         els.customYearInput.value = '';
       }
     };
-    els.jumpYearBtn.addEventListener('click', jump);
+    els.customYearInput.addEventListener('change', jump);
     els.customYearInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
