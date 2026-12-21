@@ -48,15 +48,13 @@ a:focus-visible,
   z-index: -1;
   background:
     linear-gradient(115deg, rgba(5, 6, 8, 0.90), rgba(10, 13, 18, 0.78) 55%, rgba(5, 6, 8, 0.92)),
-    url('../images/lord-shiva-background.jpg') center/cover no-repeat,
-    url('../images/lord-shiva-fallback.svg') center/cover no-repeat;
+    url('../images/lord-shiva.webp') center/cover no-repeat;
 }
 
 body.light .backdrop {
   background:
     linear-gradient(125deg, rgba(240, 236, 250, 0.88), rgba(232, 226, 246, 0.82) 55%, rgba(246, 240, 232, 0.88)),
-    url('../images/lord-shiva-background.jpg') center/cover no-repeat,
-    url('../images/lord-shiva-fallback.svg') center/cover no-repeat;
+    url('../images/lord-shiva.webp') center/cover no-repeat;
 }
 
 .glass {

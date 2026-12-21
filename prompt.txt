@@ -1,18 +1,25 @@
-hey everything is OK there is little bug 
+1. still the same bug when i click the second pane, it automatically goes to dashboard after the second click only it going to the another pane why this happen fixthis 
 
-1. right now i am in dashboard, when i click festival two times only it will moves to festival pane, when i click yearly calander againt it moves to dashboard after only it after two times only it moves to yearly calander 
+2. i think this happens because of single html use different differnt html for different purpose use full perfect modular approach 
 
-2. the filter option, if i select the month then automatically need to switch over to that month, need not to wait for pressing enter, remove the enter button in filter section that is not nice, if i select jan then the calender need to move to jan, if i select the year 2050 then it need to display jan 2050 because jan is previously selected 
+3. you havent fix the responsive layout issue, not everyone uses only desktop or laptop many uses mobile fix it properly the dates present int boxes which has padding issue and text overlap in mobile screen adjust that also for mobile screen just display dates, not the ammavasi test and all, jsut show amavasai in icon rather in text 
 
-3. the print setup for year calander is not nice i need perfec print setup with colorful it showing the buttons also in print setup 
+4. still i am confused today date vs important dates 
 
-4. hey use icons for ammavasai moon icon, like that kiruthigai for star icon use icons so user can easily identify the ferstivals and important dates 
+  --red: #DC2625;
+  --green: #1C9D4B;
+  --blue: #2764F4; use blue for everything needed 
 
-5. the settings page is not perfectly aligned UI i need perfect UI make the adjustment 
+use these color for variation make the today date as white with black text 
 
-6. there is no difference between today and important dates, need to highlight the difference between them,use only dark theme use perfect glassmorphism and neaumorphism this color you have given that is not nice adjust it use iphone look mac os glass look which is pretty awesome 
+5. hey do you seen apple website use that dark black theme background color use that dark theme effec this is not nice 
 
-7. in mobile look everything is totally collapsed 
+6. you havent remove the enter button in every fiter section remove the location detials also why location it is not necessary to calculate the parameters 
 
-8. do the manual testing yourself and check for corrections, use your google brain to validate weather the mathemetics is correct or not test with 10 different year 10 different dates weather our calender it predicting perfectly or not 
+7. if i select december then calender need to automaticaly fetch or calculate the december detials instead me manually pressing enter button, after some moment i click the 2028 then the calender need to go for 2028 december because previsouly it is in december month right 
 
+8. setting container is overflowed fix that css issue also adjust the text, remove the location and timezone field that is not necessary for calculate use static single location for verytime tamilnadu location becasue this applicatin only usable for tamil nadu tamil peoples alone 
+
+9. the icons in side pane is not nice make it perfect cdn icons 
+
+10. use the cdn icons where ever you needed 

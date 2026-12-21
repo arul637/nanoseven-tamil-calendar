@@ -13,7 +13,7 @@ A complete, responsive, zero-backend **HTML5 / CSS3 / Vanilla ES6+** Tamil Panch
 
 ## Customizing Artwork & Logo
 
-- **Background image**: Place your high-resolution Lord Shiva photo at `images/lord-shiva-background.jpg` (a deep indigo cosmic vector fallback `images/lord-shiva-fallback.svg` is used automatically if no `.jpg` is present).
+- **Background image**: The page background uses `images/lord-shiva.webp`.
 - **Logo**: Replace `images/logo.svg` with your own artwork.
 
 ## Local Usage
