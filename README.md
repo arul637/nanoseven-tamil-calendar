@@ -6,10 +6,16 @@ A complete, responsive, zero-backend **HTML5 / CSS3 / Vanilla ES6+** Tamil Panch
 
 - **100% Mathematical Predictions (1950–2100)**: Zero hardcoded annual festival dates. Automatically computes future **Amavasai**, **Pournami**, **Krithigai**, **Ekadashi** (Smarta & Vaishnava), **Pradosham** (incl. Shani & Soma), **Sashti / Soorasamharam**, **Sankatahara Chaturthi**, **Vinayagar Chaturthi**, **Maha Shivaratri**, **Arudra Darshan**, **Karthigai Deepam**, **Thai Pongal**, **Tamil Puthandu**, **Thai Poosam**, **Vaikasi Visakam**, **Panguni Uthiram**, **Masi Magam**, **Aadi Perukku**, **Avani Avittam**, **Navaratri**, **Saraswathi Poojai**, **Vijayadashami**, **Deepavali**, **Krishna Jayanthi**, **Rama Navami**, **Hanuman Jayanthi**, and **Akshaya Tritiya**.
 - **Exact Daily Panchangam**: Sunrise-based Tithi, Paksha, Nakshatra (with Pada & transitions), Yoga, Karana, Moon/Sun Rashi, Tamil solar month/date & 60-year Samvatsara cycle, Sunrise/Sunset/Moonrise/Moonset, Rahu Kalam, Yamagandam, Kuligai, Nalla Neram, Abhijit Muhurtham, and Pradosha Kalam.
-- **Location-Aware**: Presets for Chennai, Kanchipuram, Coimbatore, Madurai, Trichy, Salem, and Tirunelveli — plus custom latitude, longitude, and IANA timezone.
+- **Tamil Nadu Calendar**: Calculations use Chennai as the fixed reference location and India Standard Time.
 - **Bilingual (English & Tamil)**: Instant Unicode Tamil (`Noto Sans Tamil`) switching without page reload.
-- **Design System**: Neumorphism + Glassmorphism strictly using the 7 brand colors (`#DC2625`, `#ED600A`, `#EAA004`, `#1C9D4B`, `#2764F4`, `#B726CD`, `#6A2BD8`) with Light/Dark theme toggle.
+- **Design System**: Dark glass interface with responsive layouts and the seven brand colors (`#DC2625`, `#ED600A`, `#EAA004`, `#1C9D4B`, `#2764F4`, `#B726CD`, `#6A2BD8`).
 - **Exports**: Download `.ics` calendar events (single day or full year), copy formatted summaries, and print-friendly layouts.
+
+## Screenshots
+
+| Yearly Calendar | Daily Panchangam | Tamil Dashboard |
+|---|---|---|
+| ![Yearly calendar](images/screenshots/1.webp) | ![Daily Panchangam](images/screenshots/2.webp) | ![Tamil dashboard](images/screenshots/3.webp) |
 
 ## Customizing Artwork & Logo
 
@@ -28,10 +34,7 @@ Then open `http://localhost:8000`.
 
 ## GitHub Pages Deployment
 
-1. Push this repository to GitHub.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select the default branch and `/ (root)` folder.
-4. Save — all asset paths are relative, so it works directly under `https://<username>.github.io/<repo>/`.
+The public site is hosted at **[https://arul637.github.io/nanoseven-tamil-calendar/](https://arul637.github.io/nanoseven-tamil-calendar/)** from the `main` branch root.
 
 ## Documentation
 
